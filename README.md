@@ -8,6 +8,31 @@ Each project is its own GitHub repository with a reproducible pipeline, a
 time-ordered evaluation, and a README that records the data, label definition,
 split, metric, and main limitation.
 
+## System design overview
+
+This reference architecture illustrates how the independent projects could
+fit together; it is not an implemented end-to-end service.
+
+```mermaid
+flowchart LR
+    A["Transactions and customer activity"] --> B["Validate and build time-based snapshots"]
+    B --> C["RFM and behavioral features"]
+    B --> D["Define churn label and observation horizon"]
+    C --> E["Train baseline, classifier or survival model"]
+    D --> E
+    E --> F["Time-ordered evaluation and model selection"]
+    F --> G["Batch churn-risk scoring"]
+    C --> G
+    G --> H["Explanations and retention targeting"]
+    H --> I["Campaign or customer outreach"]
+    I --> J["Outcomes and treatment assignments"]
+    J --> K["Monitor drift and measure retention impact"]
+    K --> B
+```
+
+Risk alone does not establish that an intervention will retain a customer;
+measure its incremental effect with a suitable control group.
+
 ## Projects
 
 | # | Name | Dataset | Main method | Repository |
